@@ -8,171 +8,184 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fff}
+body{margin:0;background:#F4F7F6}
 button{font-family:inherit}
 table{border-collapse:collapse;width:100%}
-th{font-weight:700;color:#333;text-align:center;font-size:13px;padding:9px 10px;background:#F2F2F2;border:1px solid #DDDDDD;white-space:nowrap}
-td{font-size:13px;padding:10px;border:1px solid #E6E6E6;color:#333;white-space:nowrap;vertical-align:top}
+th{font-weight:700;color:#2F5D50;text-align:left;font-size:12px;padding:10px 14px;background:#F2F7F5;border-bottom:1px solid #DDE5E2;white-space:nowrap;letter-spacing:.02em}
+td{font-size:13px;padding:12px 14px;border-bottom:1px solid #EEF2F1;color:#22312D;white-space:nowrap;vertical-align:middle}
+tbody tr:hover td{background:#FAFCFB}
 </style>
 
 </head>
 <body>
 <template id="dc-tpl">
 
-<div style="min-height:100vh;font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;color:#333;background:#fff;font-size:13px">
-  <header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 12px;background:#F7F7F7;border-bottom:1px solid #E6E6E6">
-    <div style="font-size:15px;font-weight:700;color:#2E6B57">門市倉營運服務後台</div>
-    <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
-      <label for="store-select" style="font-size:13px;color:#555">門市倉：</label>
-      <select id="store-select" value="{{storeValue}}" onChange="{{pickStore}}" style="min-width:180px;height:32px;padding:0 8px;border:1px solid #CCCCCC;border-radius:3px;background:#fff;font-size:13px;color:#333;font-family:inherit;cursor:pointer">
+<div style="min-height:100vh;font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;color:#22312D;background:#F4F7F6;font-size:13px">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:0 24px;height:56px;background:#1D5546;color:#fff">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:30px;height:30px;border-radius:8px;background:#fff;color:#1D5546;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">快</span>
+      <span style="font-size:15px;font-weight:700;letter-spacing:.03em">門市倉營運服務後台</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-left:auto">
+      <label for="store-select" style="font-size:13px;color:rgba(255,255,255,.85)">門市倉</label>
+      <select id="store-select" value="{{storeValue}}" onChange="{{pickStore}}" style="min-width:190px;height:34px;padding:0 10px;border:0;border-radius:6px;background:#fff;font-size:13px;color:#22312D;font-family:inherit;cursor:pointer">
         <template data-for="stores" data-as="s">
           <option value="{{s.value}}">{{s.label}}</option>
         </template>
       </select>
-      <span style="font-size:13px;color:#555;padding-left:8px;border-left:1px solid #DDD">快店長（示意帳號）</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;padding-left:14px;margin-left:4px;border-left:1px solid rgba(255,255,255,.25);font-size:13px"><span style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">店</span>快店長（示意帳號）</span>
     </div>
   </header>
 
-  <nav aria-label="功能選單" style="display:flex;flex-wrap:wrap;gap:4px;padding:8px 8px 0;border-bottom:2px solid #66B3A0">
+  <nav aria-label="功能選單" style="display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px 0;background:#fff;border-bottom:3px solid #337F6B">
     <template data-for="tabs" data-as="t">
       <button type="button" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
     </template>
   </nav>
 
-  <main style="padding:10px 8px 24px;display:flex;flex-direction:column;gap:12px">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 12px;border:1px solid #D9D9D9;font-size:13px;color:#333">
-      <span>⌂首頁　›　門市倉營運　›　{{storeName}}　›　<strong>{{tabLabel}}</strong></span>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-left:auto;color:#555">
+  <main style="padding:20px 24px 32px;display:flex;flex-direction:column;gap:16px;max-width:1440px;box-sizing:border-box;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px">
+      <div>
+        <div style="font-size:12px;color:#7A8A85">首頁　›　門市倉營運　›　{{storeName}}</div>
+        <h1 style="margin:4px 0 0;font-size:22px;font-weight:700;color:#14302A">{{storeName}}・{{tabLabel}}</h1>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-left:auto">
         <template data-for="chips" data-as="c">
-          <span>{{c.label}}：<span style="{{c.style}}">{{c.value}}</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:#fff;border:1px solid #DDE5E2;border-radius:999px;font-size:13px;color:#5B6B66"><span style="{{c.dot}}"></span>{{c.label}}<strong style="color:#14302A">{{c.value}}</strong></span>
         </template>
       </div>
     </div>
-    <div style="font-size:12px;color:#888">※ 庫存與進貨、訂單與配送的原流程設計不在 EC 的負責範圍，待確認歸屬。頁面資料皆為示意。</div>
 
     <template data-if="hasNotice">
-      <div role="status" style="display:flex;align-items:center;gap:12px;padding:9px 12px;background:#EEF6F2;border:1px solid #66B3A0;font-size:13px;color:#1F4D3F">
+      <div role="status" style="display:flex;align-items:center;gap:12px;padding:11px 16px;background:#EAF4F0;border:1px solid #B9D3CA;border-left:4px solid #2E7D68;border-radius:8px;font-size:13px;color:#1D4D40">
         <span style="flex:1">{{notice}}</span>
-        <button type="button" onClick="{{clearNotice}}" style="border:0;background:transparent;color:#2E6B57;font-size:13px;cursor:pointer;padding:4px">關閉</button>
+        <button type="button" onClick="{{clearNotice}}" style="border:0;background:transparent;color:#2E7D68;font-size:13px;cursor:pointer;padding:4px">關閉</button>
       </div>
     </template>
 
     <template data-if="isStock">
-      <section style="background:#fff;border:1px solid #D9D9D9">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">今日概況</div>
-        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
-          <template data-for="kpis" data-as="k">
-            <div style="padding:12px 16px;border-right:1px solid #EBEBEB">
-              <div style="font-size:13px;color:#666">{{k.label}}</div>
-              <div style="font-size:24px;font-weight:700;color:#222;margin-top:4px">{{k.value}}</div>
-              <div style="font-size:12px;color:#888;margin-top:2px">{{k.sub}}</div>
-            </div>
-          </template>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+        <div style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05);padding:16px 18px;display:flex;gap:14px;align-items:flex-start;border-top:3px solid #2E7D68">
+          <span style="width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#EAF4F0;color:#2E7D68;display:inline-flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></span>
+          <div style="min-width:0"><div style="font-size:13px;color:#5B6B66">{{kp0.label}}</div><div style="font-size:26px;font-weight:700;color:#14302A;line-height:1.2;margin-top:2px">{{kp0.value}}</div><div style="font-size:12px;color:#7A8A85;margin-top:4px">{{kp0.sub}}</div></div>
         </div>
-      </section>
+        <div style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05);padding:16px 18px;display:flex;gap:14px;align-items:flex-start;border-top:3px solid #E8837B">
+          <span style="width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#EAF4F0;color:#2E7D68;display:inline-flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div style="min-width:0"><div style="font-size:13px;color:#5B6B66">{{kp1.label}}</div><div style="font-size:26px;font-weight:700;color:#14302A;line-height:1.2;margin-top:2px">{{kp1.value}}</div><div style="font-size:12px;color:#7A8A85;margin-top:4px">{{kp1.sub}}</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05);padding:16px 18px;display:flex;gap:14px;align-items:flex-start;border-top:3px solid #D98A1C">
+          <span style="width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#EAF4F0;color:#2E7D68;display:inline-flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg></span>
+          <div style="min-width:0"><div style="font-size:13px;color:#5B6B66">{{kp2.label}}</div><div style="font-size:26px;font-weight:700;color:#14302A;line-height:1.2;margin-top:2px">{{kp2.value}}</div><div style="font-size:12px;color:#7A8A85;margin-top:4px">{{kp2.sub}}</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05);padding:16px 18px;display:flex;gap:14px;align-items:flex-start;border-top:3px solid #4F8FCB">
+          <span style="width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#EAF4F0;color:#2E7D68;display:inline-flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+          <div style="min-width:0"><div style="font-size:13px;color:#5B6B66">{{kp3.label}}</div><div style="font-size:26px;font-weight:700;color:#14302A;line-height:1.2;margin-top:2px">{{kp3.value}}</div><div style="font-size:12px;color:#7A8A85;margin-top:4px">{{kp3.sub}}</div></div>
+        </div>
+      </div>
 
       <template data-if="notCreating">
-        <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:12px;align-items:start">
-          <section style="background:#fff;border:1px solid #D9D9D9">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">庫存水位（可賣量）<span style="margin-left:auto;display:flex;gap:12px;font-size:12px;font-weight:400"><span><span style="display:inline-block;width:10px;height:10px;background:#2E6B57;margin-right:4px"></span>正常</span><span><span style="display:inline-block;width:10px;height:10px;background:#E8A33D;margin-right:4px"></span>偏低</span><span><span style="display:inline-block;width:10px;height:10px;background:#F4C7C3;border:1px solid #E06666;margin-right:4px"></span>缺貨</span></span></div>
-            <div style="display:flex;justify-content:space-between;gap:10px;padding:14px 16px 0">
+        <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px;align-items:start">
+          <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">庫存水位（可賣量）<span style="margin-left:auto;display:flex;flex-wrap:wrap;gap:14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.92)"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#fff;"></span>正常</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#F5C06B;"></span>偏低</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#F4C7C3;"></span>缺貨</span></span></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:20px 22px 0">
               <template data-for="chart" data-as="b">
-                <div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0">
-                  <div style="width:100%;max-width:56px;height:170px;background:#F2F2F2;display:flex;align-items:flex-end">
+                <div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0">
+                  <div style="width:100%;max-width:52px;height:170px;background:#EEF3F1;border-radius:6px;display:flex;align-items:flex-end;overflow:hidden">
                     <div style="{{b.fill}}">{{b.value}}</div>
                   </div>
-                  <span style="font-size:12px;color:#555">{{b.short}}</span>
+                  <span style="font-size:12px;color:#5B6B66">{{b.short}}</span>
                 </div>
               </template>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px 16px">
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:18px 22px 20px">
               <template data-for="tempTiles" data-as="t">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #E6E6E6;background:#FAFAFA">
-                  <div><div style="font-size:12px;color:#777">{{t.label}}</div><div style="font-size:13px;font-weight:700;margin-top:2px">{{t.text}}</div></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border:1px solid #DDE5E2;border-radius:8px;background:#FAFCFB">
+                  <div><div style="font-size:12px;color:#7A8A85">{{t.label}}</div><div style="font-size:14px;font-weight:700;margin-top:2px;color:#14302A">{{t.text}}</div></div>
                   <span style="{{t.badge}}">{{t.mark}}</span>
                 </div>
               </template>
             </div>
           </section>
 
-          <div style="display:flex;flex-direction:column;gap:12px">
-            <section style="background:#fff;border:1px solid #D9D9D9">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">今日預約時段</div>
-              <div style="padding:12px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">今日預約時段</div>
+              <div style="padding:16px 18px;display:flex;flex-direction:column;gap:14px">
                 <template data-for="slots" data-as="sl">
                   <div>
-                    <div style="display:flex;justify-content:space-between;font-size:13px;color:#555"><span>{{sl.name}}　已約 {{sl.used}} / {{sl.cap}} 單</span><strong style="color:#222">{{sl.pct}}</strong></div>
-                    <div style="height:8px;background:#EEEEEE;margin-top:6px"><div style="{{sl.bar}}"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:13px;color:#5B6B66"><span>{{sl.name}}　已約 {{sl.used}} / {{sl.cap}} 單</span><strong style="color:#14302A">{{sl.pct}}</strong></div>
+                    <div style="height:8px;background:#EEF3F1;border-radius:4px;margin-top:8px;overflow:hidden"><div style="{{sl.bar}}"></div></div>
                   </div>
                 </template>
               </div>
             </section>
-            <section style="background:#fff;border:1px solid #D9D9D9">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">快速操作</div>
-              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px">
-                <button type="button" onClick="{{startCreate}}" style="padding:7px 18px;border:1px solid #2E6B57;background:#2E6B57;color:#fff;border-radius:3px;font-size:13px;cursor:pointer;min-height:34px">建立需求單</button>
-                <button type="button" onClick="{{go.goods}}" style="padding:6px 14px;border:1px solid #66B3A0;background:#fff;color:#2E6B57;border-radius:3px;font-size:13px;cursor:pointer;min-height:32px">轉惜福品</button>
-                <button type="button" onClick="{{go.waste}}" style="padding:6px 14px;border:1px solid #66B3A0;background:#fff;color:#2E6B57;border-radius:3px;font-size:13px;cursor:pointer;min-height:32px">登記報廢</button>
-                <button type="button" onClick="{{go.ops}}" style="padding:6px 14px;border:1px solid #66B3A0;background:#fff;color:#2E6B57;border-radius:3px;font-size:13px;cursor:pointer;min-height:32px">調整備貨時間</button>
-                <button type="button" onClick="{{go.ops}}" style="padding:6px 14px;border:1px solid #66B3A0;background:#fff;color:#2E6B57;border-radius:3px;font-size:13px;cursor:pointer;min-height:32px">臨時關店</button>
-                <button type="button" onClick="{{go.orders}}" style="padding:6px 14px;border:1px solid #66B3A0;background:#fff;color:#2E6B57;border-radius:3px;font-size:13px;cursor:pointer;min-height:32px">查看訂單</button>
+            <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">快速操作</div>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px">
+                <button type="button" onClick="{{startCreate}}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #DDE5E2;background:#fff;border-radius:8px;cursor:pointer;font-size:13px;color:#22403A;text-align:left;min-height:48px"><span style="width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:#2E7D68;color:#fff;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg></span>建立需求單</button>
+                <button type="button" onClick="{{go.goods}}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #DDE5E2;background:#fff;border-radius:8px;cursor:pointer;font-size:13px;color:#22403A;text-align:left;min-height:48px"><span style="width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:#EAF4F0;color:#2E7D68;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg></span>轉惜福品</button>
+                <button type="button" onClick="{{go.waste}}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #DDE5E2;background:#fff;border-radius:8px;cursor:pointer;font-size:13px;color:#22403A;text-align:left;min-height:48px"><span style="width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:#EAF4F0;color:#2E7D68;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg></span>登記報廢</button>
+                <button type="button" onClick="{{go.ops}}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #DDE5E2;background:#fff;border-radius:8px;cursor:pointer;font-size:13px;color:#22403A;text-align:left;min-height:48px"><span style="width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:#EAF4F0;color:#2E7D68;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>調整備貨時間</button>
+                <button type="button" onClick="{{go.ops}}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #DDE5E2;background:#fff;border-radius:8px;cursor:pointer;font-size:13px;color:#22403A;text-align:left;min-height:48px"><span style="width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:#EAF4F0;color:#2E7D68;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></span>臨時關店</button>
+                <button type="button" onClick="{{go.orders}}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #DDE5E2;background:#fff;border-radius:8px;cursor:pointer;font-size:13px;color:#22403A;text-align:left;min-height:48px"><span style="width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:#EAF4F0;color:#2E7D68;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>查看訂單</button>
               </div>
             </section>
           </div>
         </div>
 
-        <section style="background:#fff;border:1px solid #D9D9D9">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">需求單</div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #EBEBEB;font-size:13px;color:#555">
-            <span>共 {{demandCount}} 張處理中的需求單・店長提出需求，系統依溫層分流成調撥或請採</span>
-            <button type="button" onClick="{{startCreate}}" style="margin-left:auto;padding:7px 18px;border:1px solid #2E6B57;background:#2E6B57;color:#fff;border-radius:3px;font-size:13px;cursor:pointer;min-height:34px">建立需求單</button>
+        <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">需求單</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;font-size:13px;color:#5B6B66">
+            <span>共 <strong style="color:#14302A">{{demandCount}}</strong> 張處理中・店長提出需求，系統依溫層分流成調撥或請採</span>
+            <button type="button" onClick="{{startCreate}}" style="margin-left:auto;padding:8px 18px;border:1px solid #2E7D68;background:#2E7D68;color:#fff;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;min-height:36px">＋ 建立需求單</button>
           </div>
-          <div style="overflow-x:auto;padding:10px 12px 12px">
+          <div style="overflow-x:auto">
             <table>
-              <thead><tr><th>需求單編號</th><th>建立時間</th><th>品項數</th><th>分流</th><th>希望到貨</th><th>狀態</th></tr></thead>
+              <thead><tr><th>需求單編號</th><th>建立時間</th><th style="text-align:right">品項數</th><th>分流</th><th>希望到貨</th><th>狀態</th></tr></thead>
               <tbody>
                 <template data-for="demands" data-as="dm">
                   <tr>
-                    <td style="text-align:center">{{dm.id}}</td>
-                    <td style="text-align:center">{{dm.created}}</td>
-                    <td style="text-align:center">{{dm.lines}}</td>
+                    <td style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#2E7D68;font-weight:500">{{dm.id}}</td>
+                    <td>{{dm.created}}</td>
+                    <td style="text-align:right">{{dm.lines}}</td>
                     <td>{{dm.split}}</td>
-                    <td style="text-align:center">{{dm.eta}}</td>
-                    <td style="text-align:center"><span style="{{dm.statusStyle}}">{{dm.status}}</span></td>
+                    <td>{{dm.eta}}</td>
+                    <td><span style="{{dm.statusStyle}}">{{dm.status}}</span></td>
                   </tr>
                 </template>
               </tbody>
             </table>
             <template data-if="noDemands">
-              <div style="padding:16px;font-size:13px;color:#888;text-align:center;border:1px solid #E6E6E6;border-top:0">目前沒有處理中的需求單</div>
+              <div style="padding:22px;font-size:13px;color:#7A8A85;text-align:center">目前沒有處理中的需求單</div>
             </template>
           </div>
         </section>
 
-        <section style="background:#fff;border:1px solid #D9D9D9">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">門市倉庫存</div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #EBEBEB;font-size:13px;color:#555">
-            <span style="font-weight:700;color:#333">溫層：</span>
-            <template data-for="filters" data-as="f">
-              <button type="button" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
-            </template>
-            <span style="margin-left:auto">共 {{shownCount}} 項商品　｜　<span style="display:inline-block;padding:0 5px;border:1px solid #E06666;color:#D93025;font-size:12px;line-height:18px;background:#fff">即期 n</span> ＝ 7 天內到期件數；主倉存量為唯讀，只顯示常溫品</span>
+        <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">門市倉庫存</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;font-size:13px;color:#5B6B66">
+            <div style="display:flex;gap:2px;padding:3px;background:#EEF3F1;border-radius:8px">
+              <template data-for="filters" data-as="f">
+                <button type="button" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+              </template>
+            </div>
+            <span style="margin-left:auto">共 {{shownCount}} 項　｜　<span style="display:inline-block;padding:0 6px;border:1px solid #E8837B;color:#C5281C;font-size:12px;line-height:20px;background:#FFF5F4;border-radius:4px">即期 n</span> ＝ 7 天內到期件數；主倉存量為唯讀，只顯示常溫品</span>
           </div>
-          <div style="overflow-x:auto;padding:10px 12px 12px">
+          <div style="overflow-x:auto">
             <table>
-              <thead><tr><th>No.</th><th>品名</th><th>溫層</th><th>可賣</th><th>已保留</th><th>在途</th><th>即期</th><th>主倉存量</th><th>狀態</th></tr></thead>
+              <thead><tr><th style="text-align:center">No.</th><th>品名</th><th>溫層</th><th style="text-align:right">可賣</th><th style="text-align:right">已保留</th><th style="text-align:right">在途</th><th>即期</th><th style="text-align:right">主倉存量</th><th>狀態</th></tr></thead>
               <tbody>
                 <template data-for="shown" data-as="it">
                   <tr>
-                    <td style="text-align:center;color:#777">{{it.no}}</td>
-                    <td>{{it.name}}</td>
-                    <td style="text-align:center"><span style="{{it.tempStyle}}">{{it.temp}}</span></td>
+                    <td style="text-align:center;color:#9AA8A3">{{it.no}}</td>
+                    <td style="font-weight:500">{{it.name}}</td>
+                    <td><span style="{{it.tempStyle}}">{{it.temp}}</span></td>
                     <td style="{{it.sellStyle}}">{{it.sellable}}</td>
                     <td style="text-align:right">{{it.reserved}}</td>
                     <td style="text-align:right">{{it.transit}}</td>
-                    <td style="text-align:center"><span style="{{it.expTag}}">{{it.expText}}</span></td>
-                    <td style="text-align:right;color:#666">{{it.mainText}}</td>
-                    <td style="text-align:center"><span style="{{it.statusStyle}}">{{it.status}}</span></td>
+                    <td><span style="{{it.expTag}}">{{it.expText}}</span></td>
+                    <td style="text-align:right;color:#5B6B66">{{it.mainText}}</td>
+                    <td><span style="{{it.statusStyle}}">{{it.status}}</span></td>
                   </tr>
                 </template>
               </tbody>
@@ -182,64 +195,64 @@ td{font-size:13px;padding:10px;border:1px solid #E6E6E6;color:#333;white-space:n
       </template>
 
       <template data-if="creating">
-        <section style="background:#fff;border:1px solid #D9D9D9">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">建立需求單<span style="margin-left:12px;display:flex;align-items:center;gap:6px;font-weight:400"><span style="{{step1Pill}}">1 選擇品項與數量</span>›<span style="{{step2Pill}}">2 確認分流並送出</span></span></div>
+        <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">建立需求單<span style="margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:400"><span style="{{step1Pill}}">1　選擇品項與數量</span><span style="opacity:.7">›</span><span style="{{step2Pill}}">2　確認分流並送出</span></span></div>
 
           <template data-if="isStep1">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #EBEBEB;font-size:13px;color:#555">
-              <label for="eta-select" style="font-weight:700;color:#333">希望到貨：</label>
-              <select id="eta-select" value="{{eta}}" onChange="{{setEta}}" style="height:30px;padding:0 8px;border:1px solid #CCCCCC;border-radius:3px;background:#fff;font-size:13px;font-family:inherit">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;font-size:13px;color:#5B6B66;border-bottom:1px solid #EEF2F1">
+              <label for="eta-select" style="font-weight:700;color:#22403A">希望到貨</label>
+              <select id="eta-select" value="{{eta}}" onChange="{{setEta}}" style="height:32px;padding:0 10px;border:1px solid #C9D6D1;border-radius:6px;background:#fff;font-size:13px;font-family:inherit">
                 <option value="明天">明天</option>
                 <option value="後天">後天</option>
                 <option value="三天內">三天內</option>
               </select>
               <span>缺貨與庫存偏低的品項已預先勾選，可以再調整</span>
             </div>
-            <div style="overflow-x:auto;padding:10px 12px 0">
+            <div style="overflow-x:auto">
               <table>
-                <thead><tr><th>選取</th><th>品名</th><th>溫層</th><th>可賣</th><th>在途</th><th>建議量</th><th>叫貨量</th></tr></thead>
+                <thead><tr><th style="text-align:center">選取</th><th>品名</th><th>溫層</th><th style="text-align:right">可賣</th><th style="text-align:right">在途</th><th style="text-align:right">建議量</th><th>叫貨量</th></tr></thead>
                 <tbody>
                   <template data-for="dlines" data-as="d">
                     <tr style="{{d.rowStyle}}">
-                      <td style="text-align:center"><input type="checkbox" checked="{{d.on}}" onChange="{{d.toggle}}" aria-label="選取這個品項" style="width:16px;height:16px;cursor:pointer;accent-color:#2E6B57"></td>
-                      <td>{{d.name}}</td>
-                      <td style="text-align:center"><span style="{{d.tempStyle}}">{{d.temp}}</span></td>
+                      <td style="text-align:center"><input type="checkbox" checked="{{d.on}}" onChange="{{d.toggle}}" aria-label="選取這個品項" style="width:16px;height:16px;cursor:pointer;accent-color:#2E7D68"></td>
+                      <td style="font-weight:500">{{d.name}}</td>
+                      <td><span style="{{d.tempStyle}}">{{d.temp}}</span></td>
                       <td style="text-align:right">{{d.sellable}}</td>
                       <td style="text-align:right">{{d.transit}}</td>
-                      <td style="text-align:right;color:#666">{{d.suggest}}</td>
-                      <td style="text-align:center"><input type="number" min="0" value="{{d.qty}}" onChange="{{d.setQty}}" disabled="{{d.off}}" aria-label="叫貨量" style="width:72px;height:28px;padding:0 6px;border:1px solid #CCCCCC;border-radius:3px;font-size:13px;font-family:inherit"></td>
+                      <td style="text-align:right;color:#5B6B66">{{d.suggest}}</td>
+                      <td><input type="number" min="0" value="{{d.qty}}" onChange="{{d.setQty}}" disabled="{{d.off}}" aria-label="叫貨量" style="width:76px;height:30px;padding:0 8px;border:1px solid #C9D6D1;border-radius:6px;font-size:13px;font-family:inherit"></td>
                     </tr>
                   </template>
                 </tbody>
               </table>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;padding:12px">
-              <span>已選 {{selectedCount}} 項</span>
-              <button type="button" onClick="{{cancelCreate}}" style="margin-left:auto;padding:6px 14px;border:1px solid #66B3A0;background:#fff;color:#2E6B57;border-radius:3px;font-size:13px;cursor:pointer;min-height:32px">取消</button>
+            <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;background:#FAFCFB">
+              <span>已選 <strong style="color:#14302A">{{selectedCount}}</strong> 項</span>
+              <button type="button" onClick="{{cancelCreate}}" style="margin-left:auto;padding:7px 14px;border:1px solid #B9D3CA;background:#fff;color:#2E7D68;border-radius:6px;font-size:13px;cursor:pointer;min-height:34px">取消</button>
               <button type="button" onClick="{{nextStep}}" disabled="{{noSelection}}" style="{{nextStyle}}">下一步：確認分流</button>
             </div>
           </template>
 
           <template data-if="isStep2">
-            <div style="padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+            <div style="padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
               <template data-for="groups" data-as="gp">
                 <div style="{{gp.boxStyle}}">
-                  <div style="font-size:14px;font-weight:700">{{gp.title}}</div>
-                  <div style="font-size:12px;line-height:1.6;color:#666">{{gp.desc}}</div>
+                  <div style="font-size:14px;font-weight:700;color:#14302A">{{gp.title}}</div>
+                  <div style="font-size:12px;line-height:1.6;color:#5B6B66">{{gp.desc}}</div>
                   <template data-for="gp.lines" data-as="ln">
-                    <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid #E6E6E6"><span>{{ln.name}}</span><span>× {{ln.qty}}</span></div>
+                    <div style="display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid rgba(0,0,0,.06)"><span>{{ln.name}}</span><span style="font-weight:700">× {{ln.qty}}</span></div>
                   </template>
                   <template data-if="gp.empty">
-                    <div style="font-size:12px;color:#999">這次沒有品項走這條路</div>
+                    <div style="font-size:12px;color:#9AA8A3">這次沒有品項走這條路</div>
                   </template>
                 </div>
               </template>
             </div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 12px 12px">
-              <span>希望到貨：{{eta}}</span>
-              <button type="button" onClick="{{cancelCreate}}" style="margin-left:auto;padding:6px 14px;border:1px solid #66B3A0;background:#fff;color:#2E6B57;border-radius:3px;font-size:13px;cursor:pointer;min-height:32px">取消</button>
-              <button type="button" onClick="{{prevStep}}" style="padding:6px 14px;border:1px solid #66B3A0;background:#fff;color:#2E6B57;border-radius:3px;font-size:13px;cursor:pointer;min-height:32px">上一步</button>
-              <button type="button" onClick="{{submitDemand}}" style="padding:7px 18px;border:1px solid #2E6B57;background:#2E6B57;color:#fff;border-radius:3px;font-size:13px;cursor:pointer;min-height:34px">送出需求單</button>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;background:#FAFCFB;border-top:1px solid #EEF2F1">
+              <span>希望到貨：<strong style="color:#14302A">{{eta}}</strong></span>
+              <button type="button" onClick="{{cancelCreate}}" style="margin-left:auto;padding:7px 14px;border:1px solid #B9D3CA;background:#fff;color:#2E7D68;border-radius:6px;font-size:13px;cursor:pointer;min-height:34px">取消</button>
+              <button type="button" onClick="{{prevStep}}" style="padding:7px 14px;border:1px solid #B9D3CA;background:#fff;color:#2E7D68;border-radius:6px;font-size:13px;cursor:pointer;min-height:34px">上一步</button>
+              <button type="button" onClick="{{submitDemand}}" style="padding:8px 18px;border:1px solid #2E7D68;background:#2E7D68;color:#fff;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;min-height:36px">送出需求單</button>
             </div>
           </template>
         </section>
@@ -247,86 +260,80 @@ td{font-size:13px;padding:10px;border:1px solid #E6E6E6;color:#333;white-space:n
     </template>
 
     <template data-if="isOps">
-      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-        <section style="background:#fff;border:1px solid #D9D9D9">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">營業狀態</div>
-          <div style="padding:12px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+        <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">營業狀態</div>
+          <div style="padding:18px;display:flex;flex-direction:column;gap:14px">
             <div style="display:flex;align-items:center;gap:10px"><span style="{{openBadge}}">{{openText}}</span><span>今日營業 08:00–22:00（排程）</span></div>
-            <div>進行中的訂單：<strong>{{ordersInProgress}}</strong> 筆</div>
+            <div>進行中的訂單：<strong style="font-size:15px;color:#14302A">{{ordersInProgress}}</strong> 筆</div>
             <div><button type="button" onClick="{{toggleOpen}}" style="{{toggleStyle}}">{{toggleLabel}}</button></div>
-            <div style="font-size:12px;color:#777;line-height:1.6">有進行中的訂單時不能直接關店，要先到「訂單與配送」處理。排程打烊後，前台只開放預約單。</div>
+            <div style="font-size:12px;color:#7A8A85;line-height:1.7">有進行中的訂單時不能直接關店，要先到「訂單與配送」處理。排程打烊後，前台只開放預約單。</div>
           </div>
         </section>
-        <section style="background:#fff;border:1px solid #D9D9D9">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">備貨準備時間</div>
-          <div style="padding:12px;display:flex;flex-direction:column;gap:12px">
-            <div style="display:flex;align-items:center;gap:10px">
-              <button type="button" onClick="{{prepDown}}" aria-label="減少 5 分鐘" style="width:36px;height:36px;border:1px solid #CCCCCC;background:#fff;border-radius:3px;font-size:16px;cursor:pointer">−</button>
-              <div style="font-size:24px;font-weight:700;min-width:88px;text-align:center">{{prep}} 分</div>
-              <button type="button" onClick="{{prepUp}}" aria-label="增加 5 分鐘" style="width:36px;height:36px;border:1px solid #CCCCCC;background:#fff;border-radius:3px;font-size:16px;cursor:pointer">+</button>
+        <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">備貨準備時間</div>
+          <div style="padding:18px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <button type="button" onClick="{{prepDown}}" aria-label="減少 5 分鐘" style="width:40px;height:40px;border:1px solid #C9D6D1;background:#fff;border-radius:8px;font-size:18px;color:#2E7D68;cursor:pointer">−</button>
+              <div style="font-size:28px;font-weight:700;min-width:96px;text-align:center;color:#14302A">{{prep}} 分</div>
+              <button type="button" onClick="{{prepUp}}" aria-label="增加 5 分鐘" style="width:40px;height:40px;border:1px solid #C9D6D1;background:#fff;border-radius:8px;font-size:18px;color:#2E7D68;cursor:pointer">+</button>
             </div>
-            <div style="font-size:12px;color:#777;line-height:1.6">訂單暴增時拉長準備時間，前台顯示的預計配送時間會跟著調整。</div>
+            <div style="font-size:12px;color:#7A8A85;line-height:1.7">訂單暴增時拉長準備時間，前台顯示的預計配送時間會跟著調整。</div>
           </div>
         </section>
-        <section style="grid-column:1 / -1;background:#fff;border:1px solid #D9D9D9">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">預約時段運能（今日）</div>
-          <div style="overflow-x:auto;padding:12px">
-            <table>
-              <thead><tr><th>時段</th><th>已約／上限</th><th>使用率</th><th style="width:45%">運能</th></tr></thead>
-              <tbody>
-                <template data-for="slotTiles" data-as="tl">
-                  <tr>
-                    <td style="text-align:center">{{tl.name}}</td>
-                    <td style="text-align:center">{{tl.used}} / {{tl.cap}} 單</td>
-                    <td style="text-align:center"><span style="{{tl.tag}}">{{tl.pct}}</span></td>
-                    <td style="vertical-align:middle"><div style="height:8px;background:#EEEEEE"><div style="{{tl.bar}}"></div></div></td>
-                  </tr>
-                </template>
-              </tbody>
-            </table>
+        <section style="grid-column:1 / -1;background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">預約時段運能（今日）<span style="margin-left:auto;display:flex;flex-wrap:wrap;gap:14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.92)"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#fff;"></span>70% 以下</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#F5C06B;"></span>70–90%</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#F4A29B;"></span>90% 以上</span></span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px">
+            <template data-for="slotTiles" data-as="tl">
+              <div style="border:1px solid #DDE5E2;border-radius:8px;padding:14px;background:#FAFCFB">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#7A8A85">{{tl.name}}<span style="{{tl.tag}}">{{tl.pct}}</span></div>
+                <div style="font-size:18px;font-weight:700;margin:6px 0 10px;color:#14302A">{{tl.used}}<span style="font-size:12px;font-weight:400;color:#7A8A85"> / {{tl.cap}} 單</span></div>
+                <div style="height:6px;background:#EEF3F1;border-radius:3px;overflow:hidden"><div style="{{tl.bar}}"></div></div>
+              </div>
+            </template>
           </div>
         </section>
       </div>
     </template>
 
     <template data-if="isGoods">
-      <section style="background:#fff;border:1px solid #D9D9D9">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">商品與售價</div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #EBEBEB;font-size:13px;color:#555">
-          <span>共 {{goodsCount}} 項商品、{{wishCount}} 筆惜福批次　｜　本倉售價只影響這間門市倉；售價與惜福價都不可低於進價</span>
+      <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">商品與售價</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;font-size:13px;color:#5B6B66">
+          <span>共 <strong style="color:#14302A">{{goodsCount}}</strong> 項商品、<strong style="color:#14302A">{{wishCount}}</strong> 筆惜福批次　｜　本倉售價只影響這間門市倉；售價與惜福價都不可低於進價</span>
         </div>
-        <div style="overflow-x:auto;padding:10px 12px 12px">
+        <div style="overflow-x:auto">
           <table>
-            <thead><tr><th>No.</th><th>品名</th><th>上架</th><th>售價</th><th>進價</th><th>毛利</th><th>調價下限</th><th>即期</th><th>作業</th></tr></thead>
+            <thead><tr><th style="text-align:center">No.</th><th>品名</th><th>上架</th><th style="text-align:right">售價</th><th style="text-align:right">進價</th><th style="text-align:right">毛利</th><th style="text-align:right">調價下限</th><th>即期</th><th style="text-align:center">作業</th></tr></thead>
             <tbody>
               <template data-for="goodsRows" data-as="g">
                 <template data-if="g.isMain">
                   <tr>
-                    <td style="text-align:center">{{g.no}}</td>
-                    <td>{{g.name}}</td>
-                    <td style="text-align:center">{{g.listed}}</td>
-                    <td style="text-align:right">${{g.price}}</td>
-                    <td style="text-align:right;color:#666">${{g.cost}}</td>
-                    <td style="text-align:right">${{g.margin}}（{{g.marginPct}}）</td>
-                    <td style="text-align:right;color:#666">${{g.cost}}</td>
-                    <td style="text-align:center"><span style="{{g.expTag}}">{{g.expText}}</span></td>
-                    <td style="text-align:center"><div style="display:flex;gap:6px;justify-content:center">
-                      <button type="button" style="padding:6px 14px;border:1px solid #66B3A0;background:#fff;color:#2E6B57;border-radius:3px;font-size:13px;cursor:pointer;min-height:32px">調價</button>
-                      <button type="button" disabled="{{g.noExp}}" style="{{g.wishStyle}}">轉惜福</button></div>
-                    </td>
+                    <td style="text-align:center;color:#9AA8A3">{{g.no}}</td>
+                    <td style="font-weight:500">{{g.name}}</td>
+                    <td>{{g.listed}}</td>
+                    <td style="text-align:right;font-weight:700">${{g.price}}</td>
+                    <td style="text-align:right;color:#5B6B66">${{g.cost}}</td>
+                    <td style="text-align:right">${{g.margin}}<span style="color:#7A8A85">（{{g.marginPct}}）</span></td>
+                    <td style="text-align:right;color:#5B6B66">${{g.cost}}</td>
+                    <td><span style="{{g.expTag}}">{{g.expText}}</span></td>
+                    <td><div style="display:flex;gap:6px;justify-content:center">
+                      <button type="button" style="padding:7px 14px;border:1px solid #B9D3CA;background:#fff;color:#2E7D68;border-radius:6px;font-size:13px;cursor:pointer;min-height:34px">調價</button>
+                      <button type="button" disabled="{{g.noExp}}" style="{{g.wishStyle}}">轉惜福</button>
+                    </div></td>
                   </tr>
                 </template>
                 <template data-if="g.isSub">
-                  <tr style="background:#EEF6F2">
-                    <td style="text-align:center;color:#999">↳</td>
-                    <td>【惜福批次】效期 {{g.expDate}}</td>
-                    <td style="text-align:center">販售中</td>
-                    <td style="text-align:right"><strong style="color:#D93025">${{g.wishPrice}}</strong><div style="font-size:12px;color:#777">{{g.off}}</div></td>
-                    <td style="text-align:right;color:#666">${{g.cost}}</td>
-                    <td style="text-align:right">${{g.wishMargin}}</td>
-                    <td style="text-align:right;color:#666">${{g.cost}}</td>
-                    <td style="text-align:center"><span style="display:inline-block;padding:0 5px;border:1px solid #E06666;color:#D93025;font-size:12px;line-height:18px;background:#fff">即期 {{g.exp}}</span></td>
-                    <td style="text-align:center;color:#777">同品號・批次價</td>
+                  <tr style="background:#F3F9F6">
+                    <td style="text-align:center;color:#9AA8A3;background:#F3F9F6">↳</td>
+                    <td style="background:#F3F9F6"><span style="display:inline-block;padding:0 6px;margin-right:6px;border-radius:4px;background:#FDE8E6;color:#C5281C;font-size:12px;line-height:20px">惜福批次</span>效期 {{g.expDate}}</td>
+                    <td style="background:#F3F9F6">販售中</td>
+                    <td style="text-align:right;background:#F3F9F6"><strong style="color:#C5281C">${{g.wishPrice}}</strong><div style="font-size:11.5px;color:#7A8A85">{{g.off}}</div></td>
+                    <td style="text-align:right;color:#5B6B66;background:#F3F9F6">${{g.cost}}</td>
+                    <td style="text-align:right;background:#F3F9F6">${{g.wishMargin}}</td>
+                    <td style="text-align:right;color:#5B6B66;background:#F3F9F6">${{g.cost}}</td>
+                    <td style="background:#F3F9F6"><span style="display:inline-block;padding:0 6px;border:1px solid #E8837B;color:#C5281C;font-size:12px;line-height:20px;background:#FFF5F4;border-radius:4px">即期 {{g.exp}}</span></td>
+                    <td style="text-align:center;color:#7A8A85;font-size:12px;background:#F3F9F6">同品號・批次價</td>
                   </tr>
                 </template>
               </template>
@@ -337,22 +344,22 @@ td{font-size:13px;padding:10px;border:1px solid #E6E6E6;color:#333;white-space:n
     </template>
 
     <template data-if="isOrders">
-      <section style="background:#fff;border:1px solid #D9D9D9">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">今日訂單與配送</div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #EBEBEB;font-size:13px;color:#555"><span>訂單資料來自 NS，配送資訊經 WMS 從外送平台回傳 ※</span></div>
-        <div style="overflow-x:auto;padding:10px 12px 12px">
+      <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">今日訂單與配送</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;font-size:13px;color:#5B6B66"><span>訂單資料來自 NS，配送資訊經 WMS 從外送平台回傳 ※</span></div>
+        <div style="overflow-x:auto">
           <table>
-            <thead><tr><th>訂單編號</th><th>類型</th><th>件數</th><th>狀態</th><th>配送</th><th>預計送達</th><th>作業</th></tr></thead>
+            <thead><tr><th>訂單編號</th><th>類型</th><th style="text-align:right">件數</th><th>狀態</th><th>配送</th><th>預計送達</th><th style="text-align:center">作業</th></tr></thead>
             <tbody>
               <template data-for="orders" data-as="o">
                 <tr>
-                  <td style="text-align:center">{{o.id}}</td>
-                  <td style="text-align:center">{{o.type}}</td>
+                  <td style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#2E7D68;font-weight:500">{{o.id}}</td>
+                  <td>{{o.type}}</td>
                   <td style="text-align:right">{{o.qty}}</td>
-                  <td style="text-align:center"><span style="{{o.statusStyle}}">{{o.status}}</span></td>
-                  <td style="text-align:center">{{o.rider}}</td>
-                  <td style="text-align:center">{{o.eta}}</td>
-                  <td style="text-align:center"><button type="button" style="padding:6px 14px;border:1px solid #66B3A0;background:#fff;color:#2E6B57;border-radius:3px;font-size:13px;cursor:pointer;min-height:32px">查看</button></td>
+                  <td><span style="{{o.statusStyle}}">{{o.status}}</span></td>
+                  <td>{{o.rider}}</td>
+                  <td>{{o.eta}}</td>
+                  <td style="text-align:center"><button type="button" style="padding:7px 14px;border:1px solid #B9D3CA;background:#fff;color:#2E7D68;border-radius:6px;font-size:13px;cursor:pointer;min-height:34px">查看</button></td>
                 </tr>
               </template>
             </tbody>
@@ -362,15 +369,15 @@ td{font-size:13px;padding:10px;border:1px solid #E6E6E6;color:#333;white-space:n
     </template>
 
     <template data-if="isWaste">
-      <section style="background:#fff;border:1px solid #D9D9D9">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">報廢、盤差、退貨回庫</div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #EBEBEB;font-size:13px;color:#555"><span>每筆異動都會改變庫存，送出後寫回 WMS</span><button type="button" style="margin-left:auto;padding:7px 18px;border:1px solid #2E6B57;background:#2E6B57;color:#fff;border-radius:3px;font-size:13px;cursor:pointer;min-height:34px">新增異動</button></div>
-        <div style="overflow-x:auto;padding:10px 12px 12px">
+      <section style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;background:#337F6B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">報廢、盤差、退貨回庫</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;font-size:13px;color:#5B6B66"><span>每筆異動都會改變庫存，送出後寫回 WMS</span><button type="button" style="margin-left:auto;padding:8px 18px;border:1px solid #2E7D68;background:#2E7D68;color:#fff;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;min-height:36px">＋ 新增異動</button></div>
+        <div style="overflow-x:auto">
           <table>
-            <thead><tr><th>類型</th><th>品名</th><th>數量</th><th>原因</th><th>登記時間</th><th>狀態</th></tr></thead>
+            <thead><tr><th>類型</th><th>品名</th><th style="text-align:right">數量</th><th>原因</th><th>登記時間</th><th>狀態</th></tr></thead>
             <tbody>
               <template data-for="waste" data-as="w">
-                <tr><td style="text-align:center"><span style="{{w.kindStyle}}">{{w.kind}}</span></td><td>{{w.name}}</td><td style="text-align:right">{{w.qty}}</td><td>{{w.reason}}</td><td style="text-align:center">{{w.time}}</td><td style="text-align:center">{{w.state}}</td></tr>
+                <tr><td><span style="{{w.kindStyle}}">{{w.kind}}</span></td><td style="font-weight:500">{{w.name}}</td><td style="text-align:right">{{w.qty}}</td><td>{{w.reason}}</td><td>{{w.time}}</td><td>{{w.state}}</td></tr>
               </template>
             </tbody>
           </table>
@@ -379,22 +386,21 @@ td{font-size:13px;padding:10px;border:1px solid #E6E6E6;color:#333;white-space:n
     </template>
 
     <template data-if="isReport">
-      <section style="background:#fff;border:1px solid #D9D9D9">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;background:#66B3A0;color:#16322B;font-size:14px;font-weight:700">經營指標</div>
-        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
-          <template data-for="reportTiles" data-as="r">
-            <div style="padding:12px 16px;border-right:1px solid #EBEBEB">
-              <div style="font-size:13px;color:#666">{{r}}</div>
-              <div style="font-size:18px;font-weight:700;margin-top:6px;color:#AAAAAA">[由 BI 提供]</div>
-            </div>
-          </template>
-        </div>
-      </section>
-      <section style="min-height:300px;background:#fff;border:1px dashed #BBBBBB;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center">
-        <div style="font-size:15px;font-weight:700;color:#444">BI 報表嵌入區</div>
-        <div style="font-size:13px;color:#666;line-height:1.6">依目前選取的門市倉過濾；店長只看得到自己負責的倉</div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+        <template data-for="reportTiles" data-as="r">
+          <div style="background:#fff;border:1px solid #DDE5E2;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,40,32,.05);padding:16px 18px;border-top:3px solid #2E7D68">
+            <div style="font-size:13px;color:#5B6B66">{{r}}</div>
+            <div style="font-size:18px;font-weight:700;margin-top:8px;color:#A9B6B2">[由 BI 提供]</div>
+          </div>
+        </template>
+      </div>
+      <section style="min-height:300px;background:#fff;border:1.5px dashed #B9D3CA;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center">
+        <div style="font-size:15px;font-weight:700;color:#22403A">BI 報表嵌入區</div>
+        <div style="font-size:13px;color:#5B6B66;line-height:1.6">依目前選取的門市倉過濾；店長只看得到自己負責的倉</div>
       </section>
     </template>
+
+    <div style="font-size:12px;color:#9AA8A3">※ 庫存與進貨、訂單與配送的原流程設計不在 EC 的負責範圍，待確認歸屬。頁面資料皆為示意。</div>
   </main>
 </div>
 </template>
@@ -454,17 +460,18 @@ class Component extends DCLogic {
       { id: 'p7', name: '冷凍水餃 50 入', short: '水餃', temp: '冷凍', s: 12, r: 1, t: 0, e: 0, m: null, price: 159, cost: 112, d: '' },
       { id: 'p8', name: '黑橋牌 原味香腸 300g', short: '香腸', temp: '冷藏', s: 5, r: 3, t: 8, e: 2, m: null, price: 165, cost: 99, d: '12/07' }
     ];
-    const G = '#66B3A0', DG = '#2E6B57', RED = '#D93025', AMBER = '#E8A33D';
+    const HD = '#337F6B', DG = '#2E7D68', RED = '#C5281C', AMBER = '#D98A1C';
     const si = st.store;
     const cur = STORES[si];
     const isOpen = st.open[si];
     const q = (v) => Math.round(v * cur.f);
-    const tag = (c, b, bg) => 'display:inline-block;padding:0 6px;border:1px solid ' + b + ';color:' + c + ';background:' + (bg || '#fff') + ';font-size:12px;line-height:20px;';
+    const tag = (c, bg) => 'display:inline-block;padding:1px 8px;border-radius:4px;background:' + bg + ';color:' + c + ';font-size:12px;line-height:20px;font-weight:500;';
     const T = {
-      ok: tag(DG, '#9CCBBE'), warn: tag('#A15C00', '#F0C27A', '#FFF8EC'), bad: tag(RED, '#E06666', '#FFF3F2'),
-      info: tag('#1F5F9E', '#9BC1E6', '#F3F8FD'), gray: tag('#666', '#CCCCCC', '#F7F7F7')
+      ok: tag('#1F6B57', '#E3F2EC'), warn: tag('#9A5B00', '#FDF1DC'), bad: tag(RED, '#FDE8E6'),
+      info: tag('#1F5F9E', '#E6F0FA'), gray: tag('#5B6B66', '#EEF2F1')
     };
-    const tempStyle = { '常溫': T.gray, '冷藏': T.info, '冷凍': tag('#5B3FA0', '#C4B5E8', '#F7F4FD') };
+    const tagR = 'display:inline-block;padding:0 6px;border:1px solid #E8837B;color:' + RED + ';font-size:12px;line-height:20px;background:#FFF5F4;border-radius:4px';
+    const tempStyle = { '常溫': T.gray, '冷藏': T.info, '冷凍': tag('#5B3FA0', '#EFEAFB') };
     const routeOf = (b) => (b.temp !== '常溫' ? 'po' : (b.m > 0 ? 'transfer' : 'wait'));
     const items = BASE.map((b, i) => {
       const sellable = q(b.s);
@@ -472,14 +479,14 @@ class Component extends DCLogic {
       const exp = q(b.e);
       return {
         no: i + 1, id: b.id, name: b.name, short: b.short, temp: b.temp, sellable, reserved: q(b.r), transit: q(b.t), exp,
-        expText: exp > 0 ? '即期 ' + exp : '—', expTag: exp > 0 ? T.bad : 'color:#999', noExp: exp === 0,
-        sellStyle: 'text-align:right;font-weight:700;' + (sellable === 0 ? 'color:#AAAAAA' : 'color:' + DG),
+        expText: exp > 0 ? '即期 ' + exp : '—', expTag: exp > 0 ? tagR : 'color:#B5C1BD', noExp: exp === 0,
+        sellStyle: 'text-align:right;font-weight:700;' + (sellable === 0 ? 'color:' + RED : 'color:#14302A'),
         mainText: b.m === null ? '—（直送）' : String(b.m),
         status, statusStyle: status === '缺貨' ? T.bad : status === '偏低' ? T.warn : T.ok, tempStyle: tempStyle[b.temp],
         suggest: Math.max(6, 24 - sellable),
         listed: sellable > 0 ? '上架中' : '缺貨中',
         price: b.price, cost: b.cost, margin: b.price - b.cost, marginPct: Math.round((b.price - b.cost) / b.price * 100) + '%',
-        wishStyle: 'padding:6px 14px;border-radius:3px;font-size:13px;min-height:32px;' + (exp === 0 ? 'border:1px solid #DDDDDD;background:#F5F5F5;color:#AAAAAA' : 'border:1px solid ' + DG + ';background:' + DG + ';color:#fff;cursor:pointer'),
+        wishStyle: 'padding:7px 14px;border-radius:6px;font-size:13px;min-height:34px;' + (exp === 0 ? 'border:1px solid #E3E9E7;background:#F4F7F6;color:#A9B6B2' : 'border:1px solid ' + DG + ';background:' + DG + ';color:#fff;cursor:pointer'),
         expDate: b.d, base: b
       };
     });
@@ -490,20 +497,20 @@ class Component extends DCLogic {
       return {
         name: it.name, temp: it.temp, tempStyle: it.tempStyle, sellable: it.sellable, transit: it.transit, suggest: it.suggest,
         on, off: !on, qty: on ? draft[it.id] : '',
-        rowStyle: on ? 'background:#EEF6F2' : '',
+        rowStyle: on ? 'background:#F3F9F6' : '',
         toggle: () => { const d = { ...draft }; if (d[it.id] != null) delete d[it.id]; else d[it.id] = it.suggest; this.setState({ draft: d }); },
         setQty: (e) => { const d = { ...draft }; d[it.id] = Math.max(0, parseInt(e.target.value || '0', 10)); this.setState({ draft: d }); }
       };
     });
     const picked = items.filter((it) => draft[it.id] != null);
     const groupDefs = [
-      ['transfer', '調撥單', '常溫品、主倉有貨。送倉管審核後，由 WMS 從主倉調到本倉。', '#9CCBBE', '#F4FAF7'],
-      ['po', '請採草稿', '冷藏與冷凍品。產生 NS 請採草稿，由快MD 彙整、調整數量後送簽。', '#9BC1E6', '#F3F8FD'],
-      ['wait', '等待主倉補貨', '常溫品、主倉沒貨。通知品MD 補主倉，到貨後再開調撥單。', '#F0C27A', '#FFF8EC']
+      ['transfer', '調撥單', '常溫品、主倉有貨。送倉管審核後，由 WMS 從主倉調到本倉。', DG, '#F3F9F6'],
+      ['po', '請採草稿', '冷藏與冷凍品。產生 NS 請採草稿，由快MD 彙整、調整數量後送簽。', '#4F8FCB', '#F3F8FD'],
+      ['wait', '等待主倉補貨', '常溫品、主倉沒貨。通知品MD 補主倉，到貨後再開調撥單。', AMBER, '#FFF9EF']
     ];
     const groups = groupDefs.map(([key, title, desc, bd, bg]) => {
       const lines = picked.filter((it) => routeOf(it.base) === key).map((it) => ({ name: it.name, qty: draft[it.id] }));
-      return { title: title + '（' + lines.length + '）', desc, lines, empty: lines.length === 0, boxStyle: 'border:1px solid ' + bd + ';border-top:3px solid ' + bd + ';background:' + bg + ';padding:12px;display:flex;flex-direction:column;gap:6px' };
+      return { title: title + '（' + lines.length + '）', desc, lines, empty: lines.length === 0, boxStyle: 'border:1px solid #DDE5E2;border-top:4px solid ' + bd + ';border-radius:8px;background:' + bg + ';padding:14px 16px;display:flex;flex-direction:column;gap:6px' };
     });
     const cnt = (k) => picked.filter((it) => routeOf(it.base) === k).length;
     const baseDemands = Array.from({ length: cur.demand }, (_, k) => ({
@@ -523,13 +530,14 @@ class Component extends DCLogic {
       { label: '處理中的需求單', value: String(demands.length), sub: demands.length ? '最近一張：' + demands[0].created : '目前沒有' },
       { label: '進行中訂單', value: String(cur.orders), sub: '備貨準備時間 ' + st.prep[si] + ' 分' }
     ];
+    const [kp0, kp1, kp2, kp3] = kpis;
 
     const maxS = Math.max(10, ...items.map((x) => x.sellable));
     const chart = items.map((x) => {
       const zero = x.sellable === 0;
-      const h = zero ? 24 : Math.max(24, Math.round(x.sellable / maxS * 170));
-      const bg = zero ? '#F4C7C3' : x.status === '偏低' ? AMBER : DG;
-      return { short: x.short, value: String(x.sellable), fill: 'width:100%;height:' + h + 'px;background:' + bg + ';' + (zero ? 'border:1px solid #E06666;box-sizing:border-box;' : '') + 'display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;box-sizing:border-box;color:' + (zero ? RED : '#fff') + ';font-size:12px;font-weight:700' };
+      const h = zero ? 26 : Math.max(26, Math.round(x.sellable / maxS * 170));
+      const bg = zero ? '#F4C7C3' : x.status === '偏低' ? '#F5A524' : DG;
+      return { short: x.short, value: String(x.sellable), fill: 'width:100%;height:' + h + 'px;background:' + bg + ';border-radius:6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-sizing:border-box;color:' + (zero ? RED : '#fff') + ';font-size:12px;font-weight:700' };
     });
     const tempTiles = ['常溫', '冷藏', '冷凍'].map((t) => {
       const list = items.filter((x) => x.temp === t);
@@ -542,8 +550,8 @@ class Component extends DCLogic {
       };
     });
     const filters = ['全部', '常溫', '冷藏', '冷凍'].map((f) => ({
-      label: (st.tempFilter === f ? '☑ ' : '☐ ') + f, pick: () => this.setState({ tempFilter: f }),
-      style: 'border:0;background:transparent;padding:4px 6px;font-size:13px;cursor:pointer;color:' + (st.tempFilter === f ? DG + ';font-weight:700' : '#555')
+      label: f, pick: () => this.setState({ tempFilter: f }),
+      style: 'border:0;border-radius:6px;padding:5px 14px;font-size:13px;cursor:pointer;' + (st.tempFilter === f ? 'background:#fff;color:' + DG + ';font-weight:700;box-shadow:0 1px 2px rgba(16,40,32,.1)' : 'background:transparent;color:#5B6B66')
     }));
     const shown = st.tempFilter === '全部' ? items : items.filter((x) => x.temp === st.tempFilter);
 
@@ -571,17 +579,17 @@ class Component extends DCLogic {
     const slots = [['11:00–13:00', 32], ['17:00–19:00', 18]].map(([name, u]) => {
       const used = Math.min(cap, q(u));
       const p = Math.round(used / cap * 100);
-      return { name, used, cap, pct: p + '%', bar: 'height:100%;background:' + DG + ';width:' + p + '%' };
+      return { name, used, cap, pct: p + '%', bar: 'height:100%;border-radius:4px;background:' + DG + ';width:' + p + '%' };
     });
     const slotTiles = [['09:00–11:00', 20], ['11:00–13:00', 32], ['13:00–15:00', 44], ['15:00–17:00', 26], ['17:00–19:00', 38], ['19:00–21:00', 15]].map(([name, u]) => {
       const used = Math.min(cap, q(u));
       const p = Math.round(used / cap * 100);
-      const c = p >= 90 ? RED : p >= 70 ? AMBER : DG;
-      return { name, used, cap, pct: p + '%', tag: p >= 90 ? T.bad : p >= 70 ? T.warn : T.ok, bar: 'height:100%;background:' + c + ';width:' + p + '%' };
+      const c = p >= 90 ? '#E5584C' : p >= 70 ? '#F5A524' : DG;
+      return { name, used, cap, pct: p + '%', tag: p >= 90 ? T.bad : p >= 70 ? T.warn : T.ok, bar: 'height:100%;border-radius:3px;background:' + c + ';width:' + p + '%' };
     });
     const prep = st.prep[si];
     const setPrep = (v) => { const p = st.prep.slice(); p[si] = Math.max(15, Math.min(90, v)); this.setState({ prep: p }); };
-    const stepPill = (on) => 'padding:2px 8px;font-size:12px;' + (on ? 'background:' + DG + ';color:#fff' : 'background:rgba(255,255,255,.55);color:#1F3D35');
+    const stepPill = (on) => 'padding:3px 10px;border-radius:999px;font-size:12px;' + (on ? 'background:#fff;color:' + DG + ';font-weight:700' : 'background:rgba(255,255,255,.18);color:#fff');
     const go = {};
     TABS.forEach(([key]) => { go[key] = () => this.setState({ tab: key, creating: false }); });
     const kindStyle = { '報廢': T.bad, '盤差': T.warn, '退貨回庫': T.info };
@@ -591,13 +599,13 @@ class Component extends DCLogic {
       stores: STORES.map((s, i) => ({ value: String(i), label: s.name + '（' + (st.open[i] ? '營業中' : '已打烊') + '）' })),
       tabs: TABS.map(([key, label]) => ({
         label, pick: go[key],
-        style: 'border:0;padding:9px 22px;font-size:14px;cursor:pointer;min-height:38px;' + (key === st.tab ? 'background:' + G + ';color:#fff;font-weight:700' : 'background:#E9E9E9;color:#888')
+        style: 'border:0;border-radius:8px 8px 0 0;padding:10px 20px;font-size:14px;cursor:pointer;min-height:40px;' + (key === st.tab ? 'background:' + HD + ';color:#fff;font-weight:700' : 'background:#EEF2F1;color:#5B6B66')
       })),
       go,
       chips: [
-        { label: '營業狀態', value: isOpen ? '營業中' : '已打烊', style: isOpen ? T.ok : T.gray },
-        { label: '進行中訂單', value: cur.orders + ' 筆', style: cur.orders ? T.info : T.gray },
-        { label: '缺貨品項', value: outCount + ' 項', style: outCount ? T.bad : T.gray }
+        { label: '營業狀態', value: isOpen ? '營業中' : '已打烊', dot: 'width:8px;height:8px;border-radius:50%;background:' + (isOpen ? '#2FB37C' : '#A9B6B2') },
+        { label: '進行中訂單', value: cur.orders + ' 筆', dot: 'width:8px;height:8px;border-radius:50%;background:' + (cur.orders ? '#4F8FCB' : '#A9B6B2') },
+        { label: '缺貨品項', value: outCount + ' 項', dot: 'width:8px;height:8px;border-radius:50%;background:' + (outCount ? '#E5584C' : '#A9B6B2') }
       ],
       storeName: cur.name,
       tabLabel: (TABS.find((t) => t[0] === st.tab) || TABS[0])[1].replace(' ※', ''),
@@ -605,7 +613,7 @@ class Component extends DCLogic {
       openBadge: isOpen ? T.ok : T.gray,
       notice: st.notice, hasNotice: !!st.notice, clearNotice: () => this.setState({ notice: '' }),
       isStock: st.tab === 'stock', isOps: st.tab === 'ops', isGoods: st.tab === 'goods', isOrders: st.tab === 'orders', isWaste: st.tab === 'waste', isReport: st.tab === 'report',
-      kpis, chart, tempTiles, filters, shown, shownCount: shown.length,
+      kp0, kp1, kp2, kp3, chart, tempTiles, filters, shown, shownCount: shown.length,
       items, goodsRows, goodsCount: items.length, wishCount: expItems.length,
       demands, demandCount: demands.length, noDemands: demands.length === 0,
       creating: st.creating, notCreating: !st.creating, isStep1: st.step === 1, isStep2: st.step === 2,
@@ -618,7 +626,7 @@ class Component extends DCLogic {
       cancelCreate: () => this.setState({ creating: false, draft: {}, step: 1 }),
       eta: st.eta, setEta: (e) => this.setState({ eta: e.target.value }),
       dlines, selectedCount: picked.length, noSelection: picked.length === 0,
-      nextStyle: 'padding:7px 18px;border-radius:3px;font-size:13px;min-height:34px;' + (picked.length === 0 ? 'border:1px solid #DDDDDD;background:#F0F0F0;color:#999' : 'border:1px solid ' + DG + ';background:' + DG + ';color:#fff;cursor:pointer'),
+      nextStyle: 'padding:8px 18px;border-radius:6px;font-size:13px;font-weight:500;min-height:36px;' + (picked.length === 0 ? 'border:1px solid #E3E9E7;background:#EEF2F1;color:#A9B6B2' : 'border:1px solid ' + DG + ';background:' + DG + ';color:#fff;cursor:pointer'),
       nextStep: () => { if (picked.length > 0) this.setState({ step: 2 }); },
       prevStep: () => this.setState({ step: 1 }),
       groups,
@@ -635,7 +643,7 @@ class Component extends DCLogic {
       },
       ordersInProgress: cur.orders,
       toggleLabel: isOpen ? '臨時關店' : '恢復營業',
-      toggleStyle: 'padding:7px 18px;border-radius:3px;font-size:13px;cursor:pointer;min-height:34px;' + (isOpen ? 'border:1px solid #E06666;background:#fff;color:' + RED : 'border:1px solid ' + DG + ';background:' + DG + ';color:#fff'),
+      toggleStyle: 'padding:8px 18px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;min-height:36px;' + (isOpen ? 'border:1px solid #E8837B;background:#fff;color:' + RED : 'border:1px solid ' + DG + ';background:' + DG + ';color:#fff'),
       toggleOpen: () => {
         if (isOpen && cur.orders > 0) { this.setState({ notice: '還有 ' + cur.orders + ' 筆進行中的訂單，請先到「訂單與配送」處理後再關店' }); return; }
         const o = st.open.slice(); o[si] = !isOpen; this.setState({ open: o, notice: '' });
