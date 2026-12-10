@@ -1531,18 +1531,23 @@ var COST_STORE = "coverage_fee_settings_v2";      // v2：延伸區與山區的�
 var FEE_T1 = 1, FEE_T2 = 3;        // 級距（公里），固定不開放調整
 function defaultCost() {
   return {
-    base: 90, mid: 10, far: 15, ceil: true, speed: 25, stop: 5,
+    rev: 2, base: 85, mid: 10, far: 15, ceil: true, speed: 25, stop: 5,
     zone: { A: { f: 1.3, batch: 1 }, B: { dens: 100, f: 1.6, batch: 1 }, C: { dens: 100, f: 1.8, batch: 1 } }
   };
 }
 var COST = (function () {
   try {
     var s = JSON.parse(localStorage.getItem(COST_STORE) || "null");
-    if (s && isFinite(s.base) && isFinite(s.mid) && isFinite(s.far) && s.zone && s.zone.A && s.zone.B && s.zone.C) return s;
+    if (s && isFinite(s.base) && isFinite(s.mid) && isFinite(s.far) && s.zone && s.zone.A && s.zone.B && s.zone.C) {
+      // 預設基礎費用由 90 元改為 85 元：還停在舊預設值的設定一併更新，使用者自己改過的金額不動
+      if (!s.rev || s.rev < 2) { if (s.base === 90) s.base = 85; s.rev = 2; try { localStorage.setItem(COST_STORE, JSON.stringify(s)); } catch (e2) {} }
+      return s;
+    }
     // 沿用舊版存過的費率與配送條件；舊版的「單量密度」是以面積為基準，意義不同，所以不沿用
     var old = JSON.parse(localStorage.getItem("coverage_fee_settings") || "null"), d = defaultCost();
     if (old && isFinite(old.base) && old.zone && old.zone.A && old.zone.B && old.zone.C) {
       ["base", "mid", "far", "ceil", "speed", "stop"].forEach(function (k) { if (old[k] !== undefined) d[k] = old[k]; });
+      if (d.base === 90) d.base = 85;
       ["A", "B", "C"].forEach(function (z) { d.zone[z].f = old.zone[z].f || d.zone[z].f; d.zone[z].batch = old.zone[z].batch || d.zone[z].batch; });
       return d;
     }
